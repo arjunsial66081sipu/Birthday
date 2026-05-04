@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Sushree 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 50px;
+    margin-top: 20px;
+}
+
+/* Image */
+img {
+    max-width: 85%;
+    max-height: 50vh;
+    border-radius: 20px;
+    border: 5px solid white;
+}
+
+/* Message */
+.message {
+    font-size: 24px;
+    margin-top: 15px;
+}
+
+/* Music button */
+.music-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Cake */
+.cake-container {
+    position: relative;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.cake {
+    font-size: 80px;
+    transition: transform 1s ease;
+}
+
+/* Cake split effect */
+.left, .right {
+    position: absolute;
+    top: 0;
+    font-size: 80px;
+    transition: all 1s ease;
+}
+
+.left { left: 50%; transform: translateX(-50%); }
+.right { left: 50%; transform: translateX(-50%); }
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    top: 0;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Floating icons */
+.icon {
+    position: absolute;
+    font-size: 25px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy Birthday Sushree 💖</h1>
+
+<img src="sushree.jpg" alt="Sushree">
+
+<div class="message">
+    👩‍⚕️ Stay happy, healthy & keep spreading care 💊💖
+</div>
+
+<button class="music-btn" onclick="playMusic()">🎵 Play Song</button>
+
+<audio id="music" loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Cake -->
+<div class="cake-container" onclick="cutCake()">
+    <div id="cake" class="cake">🎂</div>
+    <div id="left" class="left" style="display:none;">🍰</div>
+    <div id="right" class="right" style="display:none;">🍰</div>
+</div>
+
+<script>
+// Play music
+function playMusic() {
+    document.getElementById("music").play();
+}
+
+// Cake cutting animation
+function cutCake() {
+    document.getElementById("cake").style.display = "none";
+
+    let left = document.getElementById("left");
+    let right = document.getElementById("right");
+
+    left.style.display = "block";
+    right.style.display = "block";
+
+    left.style.transform = "translateX(-120px)";
+    right.style.transform = "translateX(120px)";
+
+    confetti();
+
+    setTimeout(() => {
+        alert("🎂 Cake Cut! Happy Birthday Sushree 🎉");
+    }, 500);
+}
+
+// Confetti
+function confetti() {
+    for (let i = 0; i < 80; i++) {
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = `hsl(${Math.random()*360},70%,50%)`;
+        c.style.animationDuration = (2 + Math.random()*2) + "s";
+        document.body.appendChild(c);
+    }
+}
+
+// Floating medical icons
+const icons = ["💊","💉","🩺","❤️","🏥"];
+
+for (let i = 0; i < 12; i++) {
+    let el = document.createElement("div");
+    el.className = "icon";
+    el.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (4 + Math.random()*4) + "s";
+    document.body.appendChild(el);
+}
+</script>
+
+</body>
+</html>
